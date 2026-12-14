@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+<main>
+  <div class="top">
+    <h1>Generador de contraseñas</h1>
+    <div class="seg" id="seg"><i id="segi"></i><button data-mode="pw">Contraseña</button><button data-mode="pp">Frase</button></div>
+  </div>
+  <div class="card">
+    <div class="out">
+      <div id="pw" aria-live="polite"></div>
+      <div class="bar"><i></i><i></i><i></i><i></i></div>
+      <div class="meta"><span><b id="level"></b> · <span id="bits"></span> bits</span><span id="pool"></span></div>
+    </div>
+    <div class="acts">
+      <button class="btn" id="regen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Otra</button>
+      <button class="btn" id="hide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="t">Ocultar</span></button>
+      <button class="btn" id="copy" data-done="false"><span class="l1">Copiar</span><span class="l2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L19 7"/></svg>Copiada</span></button>
+    </div>
+  </div>
+  <p class="msg" id="msg"></p>
+
+  <h2>Ajustes</h2>
+  <div class="card opt">
+    <div class="r pw-only"><span>Largo</span><input type="range" id="len" min="6" max="64" aria-label="Largo" style="max-width:300px"><output id="lenOut"></output></div>
+    <div class="r pp-only"><span>Palabras</span><input type="range" id="wc" min="3" max="10" aria-label="Palabras" style="max-width:300px"><output id="wcOut"></output></div>
+    <div class="chips pw-only">
+      <label class="chip"><input type="checkbox" data-opt="up"><span class="k"></span>Mayúsculas <small>ABC</small></label>
+      <label class="chip"><input type="checkbox" data-opt="lo"><span class="k"></span>Minúsculas <small>abc</small></label>
+      <label class="chip"><input type="checkbox" data-opt="nu"><span class="k"></span>Números <small>123</small></label>
+      <label class="chip"><input type="checkbox" data-opt="sy"><span class="k"></span>Símbolos <small>#$&amp;</small></label>
+      <label class="chip"><input type="checkbox" data-opt="am"><span class="k"></span>Sin I, l, 1, O, 0</label>
+    </div>
+    <div class="chips pp-only">
+      <label class="chip"><input type="checkbox" data-opt="cap"><span class="k"></span>Mayúscula inicial</label>
+      <label class="chip"><input type="checkbox" data-opt="dig"><span class="k"></span>Con un número</label>
+    </div>
+    <div class="r pp-only"><span>Separador</span><select id="sep"><option value="-">Guion</option><option value=".">Punto</option><option value="_">Guion bajo</option><option value=" ">Espacio</option></select></div>
+    <div class="r pw-only"><span>Atajos</span><div class="pre"><button data-preset="max">Máxima</button><button data-preset="std">Cuentas</button><button data-preset="wifi">Wi‑Fi</button><button data-preset="pin">PIN</button></div></div>
+  </div>
+
+  <h2>Cuánto tardaría en adivinarse</h2>
+  <div class="card"><dl><dt>Con un equipo dedicado</dt><dd id="off"></dd><dt>Probando en un sitio con límite</dt><dd id="on"></dd></dl></div>
+
+  <p class="foot">Se genera en tu navegador con crypto.getRandomValues. Equipo dedicado: 100 mil millones de intentos por segundo. Sitio con límite: 100 por hora. Solo se recuerdan las opciones, nunca la contraseña.</p>
+</main>
+</Base>
+
+<script src="../scripts/pagina.js"></script>

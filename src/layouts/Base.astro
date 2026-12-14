@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+const { title = 'Generador de contraseñas' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generador de contraseñas y frases seguras. Todo se calcula en tu navegador.">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script is:inline>
+  // Oculta el contenido hasta que arranque la entrada con desenfoque (si el sistema no pide menos movimiento).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro');
+    setTimeout(() => document.documentElement.classList.remove('intro'), 2500);
+  }
+</script>
+</head>
+<body>
+<slot />
+</body>
+</html>
